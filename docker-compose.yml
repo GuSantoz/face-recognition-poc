@@ -1,0 +1,32 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: poc_qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  api:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: python:3.10-slim
+        ORT_PACKAGE: onnxruntime==1.19.2
+    container_name: poc_face_api
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - QDRANT_COLLECTION=faces_poc
+      - INSIGHTFACE_MODEL=buffalo_l
+      - INSIGHTFACE_ROOT=/root/.insightface
+    volumes:
+      - insightface_models:/root/.insightface
+    depends_on:
+      - qdrant
+
+volumes:
+  qdrant_storage:
+  insightface_models:
