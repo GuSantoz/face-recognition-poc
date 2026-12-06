@@ -79,6 +79,10 @@ Com os containers em execução, siga o passo a passo abaixo para validar todo o
    - Envie uma foto de teste (individual ou em grupo) para identificar as pessoas cadastradas e inspecionar os **scores de similaridade**.
 4. **Remover uma identidade (`DELETE /faces/{identity}`):**
    - Exclua um vetor cadastrado diretamente da coleção no Qdrant.
+**VÍDEO DEMOSNTRATIVO:**
+
+https://github.com/user-attachments/assets/700e829c-32f7-48e3-99cd-8dd79b8fb4ce
+
 
 ---
 
